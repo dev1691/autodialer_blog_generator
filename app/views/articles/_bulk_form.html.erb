@@ -1,0 +1,17 @@
+<!-- app/views/articles/_bulk_form.html.erb -->
+<div class="bg-white p-6 rounded-lg shadow mb-8">
+  <h3 class="text-lg font-semibold mb-2">Generate Articles with AI</h3>
+  <p class="text-sm text-gray-600 mb-4">Enter one article title per line. The app will call OpenAI to generate the article body, summary and topic.</p>
+
+  <%= form_with url: generate_bulk_articles_path, method: :post, local: true do |f| %>
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+    <div>
+      <%= text_area_tag :titles, nil, rows: 6, class: "w-full p-3 border rounded", placeholder: "How to use Twilio with Rails\nBuilding a background job pipeline" %>
+    </div>
+
+    <div class="mt-4 flex items-center gap-3">
+      <%= submit_tag "Generate", class: "bg-blue-600 text-white px-4 py-2 rounded" %>
+      <span class="text-sm text-gray-500">OpenAI will be called for each line. Check logs for errors.</span>
+    </div>
+  <% end %>
+</div>
